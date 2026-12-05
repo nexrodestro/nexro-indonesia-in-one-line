@@ -41,7 +41,6 @@ S1' (24/25, 135c, Pink Beach), R3' (24/25, 140c, Borobudur), B1'
   sha256 `95e1f8ed1fcaaec677c2c848caf5a02332095b53971160a8eb7f4e8d206d2e90`.
 - `/output/entry.txt`: 132 chars / 132 bytes, 1 line, valid UTF-8, no
   trailing newline — inside the 1–280 gate.
-- Second builder session: `main.ts` + `README.md` rewritten in-session
-  (authorship fix), `node main.ts` run twice (node v24.22.1); both runs
-  byte-identical, same sha256
+- Third builder session re-verification: fresh in-session rewrite via
+  the write tool, node v24.22.1, two runs, same sha256
   `95e1f8ed1fcaaec677c2c848caf5a02332095b53971160a8eb7f4e8d206d2e90`.
