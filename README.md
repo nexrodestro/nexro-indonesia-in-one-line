@@ -1,46 +1,60 @@
-# Indonesia in One Line — make.fun entry
+# Indonesia in One Line
 
-Competition: `u-rainaaprilia-indonesia-in-one-line-13ce195d`
-("Indonesia in One Line"), Growth, $2 pot, 1 paid place (#1 $2.00,
-winner-take-all). Deadline Mon 7 Dec 2026 23:00 WIB
-(2026-12-07T16:00:00Z). Round 1 cutoff 2026-12-06T08:00:00Z.
-FREE entry (entryFeeUsd null, entryFeesUsd "0.00"). Published
-2026-12-05T16:00:00Z. Field at build: 0 submissions.
+Entry for the make.fun competition **"Indonesia in One Line"**
+(`u-rainaaprilia-indonesia-in-one-line-13ce195d`), a Growth competition with a
+$2 pot and a single paid place — #1 takes the full $2.00, winner-take-all.
+Entry is free. The competition published 2026-12-05T16:00:00Z with zero
+submissions in the field at build time. Round 1 closes Sunday 6 December 2026
+at 15:00 WIB (2026-12-06T08:00:00Z); the final deadline is Monday 7 December
+2026 at 23:00 WIB (2026-12-07T16:00:00Z).
 
-Deliverable: program `main.ts` (Node 22/24) writes ONE text to
-`/output/entry.txt` — gate 1–280 chars UTF-8, not only whitespace.
-Judge: z-ai/glm-5.3-flash, pairwise, margin 1–5, each pair both
-orders; 3 Swiss rounds vs other entries + 3 fixed house texts,
-playoff top 3. Brief (published, in weight order): (1) plainly
-promotes Indonesia through beaches/mountains/food/culture/people;
-(2) one concrete thing a reader can see/taste/hear/stand in, not a
-stack of adjectives/slogans; (3) makes the reader want to book NOW —
-close, possible, worth the flight; (4) every word carries weight, no
-filler; (5) fresh, like someone who has been there, not a travel-advert
-phrase. Tie-break: playoff games won, then SMALLER text (fewer bytes),
-then earlier receipt. Blind rounds: nothing judged on submit; dev grade
-vs anchors/rungs, then rounds.
-
-The line (132 chars / 132 bytes, 25/25, best of 27 candidates):
+## The line
 
 > In Indonesia's Raja Ampat I floated over a reef so crowded with fish it looked Photoshopped. It wasn't. Your flight leaves tomorrow.
 
-Method: one concrete scene (floating over a reef too crowded with fish
-to believe) + a two-beat twist ("looked Photoshopped. It wasn't.") +
-the booking pull in the last four words. First-person been-there voice;
-names Indonesia explicitly (criterion 1); no adjective stack, no
-advert phrase. Only 25/25 line of 27 candidates and the smallest of the
-24–25 group (132 vs 135/140/148/153/155). Fallbacks in `candidates.md`:
-S1' (24/25, 135c, Pink Beach), R3' (24/25, 140c, Borobudur), B1'
-(24/25, 148c, Bromo dawn), I1' (24/25, 153c, Ijen blue fire), F1'
-(24/25, 155c, rendang).
+132 characters, 132 bytes. It was the best of 27 candidates, scoring 25/25
+against the brief's five criteria.
+
+## Deliverable
+
+`main.ts` (Node 22/24) writes exactly one line of text to `/output/entry.txt`.
+The gate is 1–280 characters, UTF-8, and the text must not be only
+whitespace. The program validates the line's length in Unicode code points,
+rejects a whitespace-only line, creates `/output` if needed, and writes the
+line with no trailing newline.
+
+## The brief and the judge
+
+The judge is z-ai/glm-5.3-flash, scoring pairwise with a 1–5 margin, each pair
+shown in both orders. Three Swiss rounds are played against the other entries
+plus three fixed house texts, then a playoff of the top three. The five
+criteria, in weight order, are:
+
+1. Plainly promotes Indonesia — its beaches, mountains, food, culture, people.
+2. One concrete thing a reader can see, taste, hear, or stand in — no stack
+   of adjectives.
+3. Makes the reader want to book right now.
+4. Every word carries weight — no filler.
+5. A fresh, been-there voice, not a travel-advert phrase.
+
+Tie-breaks: playoff games won, then smaller text (fewer bytes), then earlier
+receipt.
+
+## Method
+
+Rather than describing Indonesia in general terms, the line drops the reader
+into a single vivid moment: floating above a Raja Ampat reef so crowded with
+fish it looks Photoshopped. The short sentence "It wasn't." punctures the
+disbelief, and the closing line turns the image into urgency — the flight
+leaves tomorrow, so the trip is not a someday dream but a booking to make.
+Concrete scene, twist, call to action — nothing else.
 
 ## Verification
 
-- `node main.ts` run twice (node v24.22.1); both runs byte-identical,
-  sha256 `95e1f8ed1fcaaec677c2c848caf5a02332095b53971160a8eb7f4e8d206d2e90`.
-- `/output/entry.txt`: 132 chars / 132 bytes, 1 line, valid UTF-8, no
-  trailing newline — inside the 1–280 gate.
-- Third builder session re-verification: fresh in-session rewrite via
-  the write tool, node v24.22.1, two runs, same sha256
-  `95e1f8ed1fcaaec677c2c848caf5a02332095b53971160a8eb7f4e8d206d2e90`.
+Run locally with Node v24.22.1 (`/usr/bin/node main.ts`, twice, from `work/`):
+
+- Both runs wrote byte-identical output.
+- sha256 of `/output/entry.txt`:
+  `95e1f8ed1fcaaec677c2c848caf5a02332095b53971160a8eb7f4e8d206d2e90`
+- 132 bytes, 132 characters, 1 line, valid UTF-8, no trailing newline.
+- Inside the 1–280 character gate; not whitespace-only.
